@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>فروشگاه</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #0f0f0f;
+      color: #e8e8e8;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1a1a1a;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 { font-size: 20px; color: #fff; letter-spacing: 1px; }
+
+    nav button {
+      background: none;
+      border: none;
+      color: #aaa;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    nav button:hover, nav button.active {
+      background: #2a2a2a;
+      color: #fff;
+    }
+
+    .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    h2 { font-size: 22px; margin-bottom: 24px; color: #fff; }
+
+    .card {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 { font-size: 16px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #888; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; }
+    .form-group input {
+      width: 100%;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    .form-group input:focus { border-color: #555; }
+
+    button.btn {
+      background: #fff;
+      color: #000;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    button.btn:hover { opacity: 0.85; }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 6px;
+      display: none;
+    }
+    .msg.ok { background: #1a2e1a; color: #6fcf6f; display: block; }
+    .msg.err { background: #2e1a1a; color: #cf6f6f; display: block; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🛒 فروشگاه</h1>
+  <nav>
+    <button class="active" onclick="show('products')">محصولات</button>
+    <button onclick="show('add-product')">افزودن محصول</button>
+    <button onclick="show('persons')">افراد</button>
+    <button onclick="show('add-person')">ثبت‌نام</button>
+    <button onclick="show('add-transaction')">ثبت سفارش</button>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- لیست محصولات -->
+  <div id="products" class="page active">
+    <h2>محصولات</h2>
+    <div id="product-list" class="grid"></div>
+  </div>
+
+  <!-- افزودن محصول -->
+  <div id="add-product" class="page">
+    <h2>افزودن محصول</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>نام محصول</label>
+        <input id="p-name" type="text" placeholder="مثلاً: لپتاپ" />
+      </div>
+      <div class="form-group">
+        <label>قیمت (تومان)</label>
+        <input id="p-price" type="number" placeholder="مثلاً: 5000000" />
+      </div>
+      <div class="form-group">
+        <label>تعداد موجودی</label>
+        <input id="p-count" type="number" placeholder="مثلاً: 10" />
+      </div>
+      <button class="btn" onclick="addProduct()">افزودن</button>
+      <div id="p-msg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- لیست افراد -->
+  <div id="persons" class="page">
+    <h2>افراد</h2>
+    <div id="person-list" class="grid"></div>
+  </div>
+
+  <!-- ثبت‌نام -->
+  <div id="add-person" class="page">
+    <h2>ثبت‌نام</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>نام</label>
+        <input id="per-name" type="text" />
+      </div>
+      <div class="form-group">
+        <label>نام خانوادگی</label>
+        <input id="per-lastname" type="text" />
+      </div>
+      <div class="form-group">
+        <label>ایمیل</label>
+        <input id="per-email" type="email" />
+      </div>
+      <div class="form-group">
+        <label>آدرس</label>
+        <input id="per-address" type="text" />
+      </div>
+      <div class="form-group">
+        <label>شهر</label>
+        <input id="per-city" type="text" />
+      </div>
+      <button class="btn" onclick="addPerson()">ثبت‌نام</button>
+      <div id="per-msg" class="msg"></div>
+    </div>
+  </div>
+
+  <!-- ثبت سفارش -->
+  <div id="add-transaction" class="page">
+    <h2>ثبت سفارش</h2>
+    <div class="card">
+      <div class="form-group">
+        <label>شناسه فرد (PersonId)</label>
+        <input id="tr-person" type="text" placeholder="GUID فرد" />
+      </div>
+      <div class="form-group">
+        <label>شناسه محصول (ProductId)</label>
+        <input id="tr-product" type="text" placeholder="GUID محصول" />
+      </div>
+      <button class="btn" onclick="addTransaction()">ثبت سفارش</button>
+      <div id="tr-msg" class="msg"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const API = 'https://localhost:7134/api';
+
+  function show(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+
+    if (id === 'products') loadProducts();
+    if (id === 'persons') loadPersons();
+  }
+
+  async function loadProducts() {
+    const res = await fetch(`${API}/Product`);
+    const data = await res.json();
+    const list = document.getElementById('product-list');
+    list.innerHTML = data.map(p => `
+      <div class="card">
+        <h3>${p.name}</h3>
+        <p>قیمت: ${p.price?.toLocaleString()} تومان</p>
+        <p>موجودی: ${p.numberofProduct}</p>
+      </div>
+    `).join('');
+  }
+
+  async function loadPersons() {
+    const res = await fetch(`${API}/Person`);
+    const data = await res.json();
+    const list = document.getElementById('person-list');
+    list.innerHTML = data.map(p => `
+      <div class="card">
+        <h3>${p.name} ${p.lastName}</h3>
+        <p>${p.email}</p>
+        <p>${p.city}</p>
+      </div>
+    `).join('');
+  }
+
+  async function addProduct() {
+    const msg = document.getElementById('p-msg');
+    const body = {
+      name: document.getElementById('p-name').value,
+      price: Number(document.getElementById('p-price').value),
+      numberofProduct: Number(document.getElementById('p-count').value)
+    };
+    try {
+      const res = await fetch(`${API}/Product`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) { msg.className = 'msg ok'; msg.textContent = 'محصول اضافه شد'; }
+      else { msg.className = 'msg err'; msg.textContent = 'خطا در افزودن'; }
+    } catch { msg.className = 'msg err'; msg.textContent = 'خطا در اتصال به سرور'; }
+  }
+
+  async function addPerson() {
+    const msg = document.getElementById('per-msg');
+    const body = {
+      name: document.getElementById('per-name').value,
+      lastName: document.getElementById('per-lastname').value,
+      email: document.getElementById('per-email').value,
+      address: document.getElementById('per-address').value,
+      city: document.getElementById('per-city').value
+    };
+    try {
+      const res = await fetch(`${API}/Person`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) { msg.className = 'msg ok'; msg.textContent = 'ثبت‌نام موفق'; }
+      else { msg.className = 'msg err'; msg.textContent = 'خطا در ثبت‌نام'; }
+    } catch { msg.className = 'msg err'; msg.textContent = 'خطا در اتصال به سرور'; }
+  }
+
+  async function addTransaction() {
+    const msg = document.getElementById('tr-msg');
+    const body = {
+      personId: document.getElementById('tr-person').value,
+      productId: document.getElementById('tr-product').value
+    };
+    try {
+      const res = await fetch(`${API}/Transaction`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (res.ok) { msg.className = 'msg ok'; msg.textContent = 'سفارش ثبت شد'; }
+      else { msg.className = 'msg err'; msg.textContent = 'خطا در ثبت سفارش'; }
+    } catch { msg.className = 'msg err'; msg.textContent = 'خطا در اتصال به سرور'; }
+  }
+
+  loadProducts();
+</script>
+
+</body>
+</html>
